@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Lib Downloader — MangaLib / SlashLib / HentaiLib",
   "short_name": "Lib DL",
-  "version": "1.8.0",
+  "version": "1.9.0",
   "description": "Скачивает общедоступные главы MangaLib, SlashLib и HentaiLib одним архивом. Интерфейс в светлых цветах и с логотипом выбранного сайта, без внешних ресурсов.",
   "minimum_chrome_version": "116",
   "action": {
