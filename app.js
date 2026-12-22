@@ -6,6 +6,14 @@
 const C = globalThis.MLCore;
 if (!C) throw new Error('core.js не загружен');
 
+// Логотипы сайтов лежат локально: CSP не тянет внешние ресурсы, а активный
+// сайт определяет и логотип, и акцентную палитру интерфейса.
+const SITE_LOGOS = {
+  manga: 'logos/mangalib.png',
+  slash: 'logos/slashlib.png',
+  hentai: 'logos/hentailib.png',
+};
+
 const SERVER_PRIORITY = ['compress', 'download', 'secondary', 'main'];
 const SPEEDS = {
   gentle: { concurrency: 2, delay: 300, chapterPause: 1200 },
@@ -72,6 +80,11 @@ const dom = {
   siteBadge: $('#site-badge'),
   apiHost: $('#api-host'),
   sourceLink: $('#source-link'),
+  siteLogo: $('#site-logo'),
+  heroFacts: $('#hero-facts'),
+  statTotal: $('#stat-total'),
+  statAvailable: $('#stat-available'),
+  statClosed: $('#stat-closed'),
   titleCard: $('#title-card'),
   suggestions: $('#suggestions'),
   titleName: $('#title-name'),
@@ -183,18 +196,27 @@ function updateStartState() {
 
 function updateApiHost() {
   if (!state.apiBase) {
-    dom.apiHost.textContent = 'API: —';
+    dom.apiHost.textContent = 'не определён';
     return;
   }
   try {
-    dom.apiHost.textContent = `API: ${new URL(state.apiBase).hostname}`;
+    dom.apiHost.textContent = new URL(state.apiBase).hostname;
   } catch (_) {
-    dom.apiHost.textContent = 'API: —';
+    dom.apiHost.textContent = 'не определён';
   }
 }
 
 function updateSiteBadge() {
-  dom.siteBadge.textContent = `Сайт: ${state.siteName}, Site-Id ${state.siteId}`;
+  dom.siteBadge.textContent = `${state.siteName}, Site-Id ${state.siteId}`;
+  document.documentElement.dataset.site = state.siteKey;
+  if (dom.siteLogo) {
+    dom.siteLogo.src = SITE_LOGOS[state.siteKey] || SITE_LOGOS.manga;
+    dom.siteLogo.alt = state.siteName;
+  }
+  if (dom.sourceLink && state.origin) {
+    dom.sourceLink.href = `${state.origin}/`;
+    dom.sourceLink.textContent = `Открыть ${state.siteName}`;
+  }
 }
 
 function updateTitleCard() {
@@ -205,6 +227,11 @@ function updateTitleCard() {
   dom.closedCount.hidden = closed === 0;
   dom.closedCount.textContent = `Закрыто: ${closed}`;
   dom.titleCard.hidden = false;
+  const total = state.chapters.length;
+  dom.heroFacts.hidden = total === 0;
+  dom.statTotal.textContent = String(total);
+  dom.statAvailable.textContent = String(total - closed);
+  dom.statClosed.textContent = String(closed);
 }
 
 function setRunning(running) {
@@ -266,7 +293,7 @@ function buildRefererRule() {
 }
 
 async function ensureRefererRules() {
-  if (!chrome.declarativeNetRequest || !chrome.declarativeNetRequest.updateDynamicRules) return;
+  if (typeof chrome === 'undefined' || !chrome.declarativeNetRequest || !chrome.declarativeNetRequest.updateDynamicRules) return;
   await chrome.declarativeNetRequest.updateDynamicRules({
     removeRuleIds: [RULE_ID],
     addRules: [buildRefererRule()],
@@ -275,7 +302,7 @@ async function ensureRefererRules() {
 
 // Вызывается строго из обработчика клика: permissions.request требует user gesture.
 function requestHostAccess() {
-  if (!chrome.permissions || !chrome.permissions.request) {
+  if (typeof chrome === 'undefined' || !chrome.permissions || !chrome.permissions.request) {
     state.accessPromise = Promise.resolve(true);
     return;
   }
@@ -291,7 +318,7 @@ function requestHostAccess() {
 // Какие из нужных origin ещё не выданы. Список серверов меняется после /constants,
 // поэтому проверять его нужно заново перед скачиванием, а не только по клику.
 async function missingOrigins() {
-  if (!chrome.permissions || !chrome.permissions.contains) return [];
+  if (typeof chrome === 'undefined' || !chrome.permissions || !chrome.permissions.contains) return [];
   const origins = allOrigins();
   const missing = [];
   for (const origin of origins) {
@@ -396,6 +423,7 @@ function isCurrentSiteTabUrl(value) {
 }
 
 async function findSourceTab() {
+  if (typeof chrome === 'undefined' || !chrome.tabs) return null;
   // Запасные запросы должны идти только из вкладки того же сайта:
   // иначе origin/Referer/CORS и cookies окажутся от другого профиля.
   if (state.bridgeTabId != null) {
@@ -681,8 +709,6 @@ function applySite(site) {
   // Вкладка-мост обязана быть вкладкой нового сайта, иначе из неё уйдут чужие cookies.
   state.bridgeTabId = null;
   state.bridgeUnavailable = false;
-  dom.sourceLink.href = `${state.origin}/`;
-  dom.sourceLink.textContent = `Открыть ${state.siteName}`;
   if (!state.rootEdited) dom.root.value = state.rootFolder;
   updateSiteBadge();
   updateApiHost();
@@ -922,12 +948,13 @@ function saveBlob(blob, filename) {
     let timer = null;
     let listener = null;
 
-    function finish(err, id) {
+    function finish(err, id, keepUrl = false) {
       if (settled) return;
       settled = true;
       if (timer) clearTimeout(timer);
       if (listener) chrome.downloads.onChanged.removeListener(listener);
-      URL.revokeObjectURL(objectUrl);
+      // При таймауте Chrome может всё ещё дописывать файл: Blob-URL не отзываем.
+      if (!keepUrl) URL.revokeObjectURL(objectUrl);
       if (err) reject(err);
       else resolve(id);
     }
@@ -954,8 +981,8 @@ function saveBlob(blob, filename) {
       // Если событие состояния потеряно, не держим promise вечно — но и не врём
       // «Готово»: Blob-URL остаётся живым, а статус говорит, что файл не подтверждён.
       timer = setTimeout(() => {
-        finish(new Error('Chrome не подтвердил сохранение файла за 60 секунд. Проверьте папку загрузок.'), downloadId);
-      }, 60000);
+        finish(new Error('Chrome не подтвердил сохранение файла за 3 минуты. Проверьте папку загрузок.'), downloadId, true);
+      }, 180000);
     });
   });
 }
@@ -1276,12 +1303,15 @@ function applyRange() {
     return;
   }
   const boxes = $$('.chapter-check');
+  let marked = 0;
   boxes.forEach((checkbox, index) => {
-    if (!checkbox.disabled) checkbox.checked = selected.has(index);
+    if (checkbox.disabled) return;
+    checkbox.checked = selected.has(index);
+    if (checkbox.checked) marked += 1;
   });
   state.lastCheckedIndex = null;
   updateSelectionCount();
-  setStatus(`Выделено глав по диапазону: ${selected.size}.`, 'ok');
+  setStatus(`Выделено глав по диапазону: ${marked}.`, 'ok');
 }
 
 function chosenBranch(chapter, index) {
@@ -1347,14 +1377,13 @@ async function loadTitle(input) {
   state.bridgeTabId = state.sourceTabId;
 
   dom.url.value = rawInput;
-  dom.sourceLink.href = `${state.origin}/`;
-  dom.sourceLink.textContent = `Открыть ${state.siteName}`;
   // Введённую вручную папку не затираем при смене тайтла или сайта.
   if (!state.rootEdited) dom.root.value = state.rootFolder;
   updateSiteBadge();
   updateApiHost();
   dom.workspace.hidden = true;
   dom.titleCard.hidden = true;
+  dom.heroFacts.hidden = true;
   dom.suggestions.hidden = true;
   dom.suggestions.replaceChildren();
   dom.log.replaceChildren();
@@ -1380,8 +1409,7 @@ async function loadTitle(input) {
     if (!state.chapters.length) {
       setStatus('У тайтла нет доступных глав в публичном API — возможно, он лицензирован или скрыт.', 'error');
     } else {
-      const open = state.chapters.filter((chapter) => chapter.available).length;
-      setStatus(`Загружено глав: ${state.chapters.length}. Доступно: ${open}.`, `ok`);
+      setStatus('Список глав загружен.', 'ok');
       if (state.readTarget) addLog(`Из адреса читалки определена глава ${C.chapterLabel({ volume: state.readTarget.volume, number: state.readTarget.number })}.`, 'info');
       focusChapters();
     }
@@ -1590,7 +1618,7 @@ async function startDownload() {
 const SETTINGS_KEY = 'libdl.settings.v1';
 
 async function loadSettings() {
-  if (!chrome.storage || !chrome.storage.local) return;
+  if (typeof chrome === 'undefined' || !chrome.storage || !chrome.storage.local) return;
   try {
     const stored = await chrome.storage.local.get(SETTINGS_KEY);
     const saved = stored && stored[SETTINGS_KEY];
@@ -1609,7 +1637,7 @@ async function loadSettings() {
 }
 
 function saveSettings() {
-  if (!chrome.storage || !chrome.storage.local) return;
+  if (typeof chrome === 'undefined' || !chrome.storage || !chrome.storage.local) return;
   const payload = {
     format: dom.format.value,
     speed: dom.speed.value,
@@ -1673,19 +1701,21 @@ window.addEventListener('beforeunload', (event) => {
   }
 });
 
-chrome.runtime.onMessage.addListener((message) => {
-  if (!message || message.type !== 'ML_LOAD_URL') return false;
-  if (state.running) {
-    addLog('Новую ссылку нельзя загрузить во время скачивания.', 'err');
+if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.onMessage) {
+  chrome.runtime.onMessage.addListener((message) => {
+    if (!message || message.type !== 'ML_LOAD_URL') return false;
+    if (state.running) {
+      addLog('Новую ссылку нельзя загрузить во время скачивания.', 'err');
+      return false;
+    }
+    state.sourceTabId = Number(message.tabId) || null;
+    state.bridgeTabId = state.sourceTabId;
+    state.bridgeUnavailable = false;
+    dom.url.value = String(message.url || '');
+    loadTitle(message.url);
     return false;
-  }
-  state.sourceTabId = Number(message.tabId) || null;
-  state.bridgeTabId = state.sourceTabId;
-  state.bridgeUnavailable = false;
-  dom.url.value = String(message.url || '');
-  loadTitle(message.url);
-  return false;
-});
+  });
+}
 
 async function init() {
   const params = new URLSearchParams(location.search);
@@ -1696,12 +1726,14 @@ async function init() {
     state.bridgeTabId = tabId;
   }
   await loadSettings();
+  updateSiteBadge();
+  updateApiHost();
   updateStartState();
   ensureRefererRules().catch((err) => addLog(`DNR: ${humanError(err)}`, 'err'));
   if (url) {
     dom.url.value = url;
     await loadTitle(url);
-  } else {
+  } else if (typeof chrome !== 'undefined' && chrome.tabs) {
     try {
       const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
       const active = tabs && tabs[0];

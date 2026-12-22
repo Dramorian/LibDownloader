@@ -1,11 +1,11 @@
 # Surface brief — `app.html`
 
-- **Scope**: the extension's single options/loader page; replacement visual world, not a new product.
-- **Visitor mode**: Operate. The visitor completes a task, not decides whether to buy something.
+- **Scope**: the extension's single options/loader page; an Operate app screen.
+- **Mode**: Operate.
 - **Audience**: a Chrome user already on MangaLib / SlashLib / HentaiLib who wants chapters in one archive.
 - **Job**: paste/detect a title, select chapters and translations, start, stop if needed, receive one archive.
 - **Proof/content**: real chapter rows, counts, Site-Id/API, status, progress and log. No invented marketing content.
-- **Chosen direction**: circulation slip / library register; see `DESIGN.md`.
-- **Memorable moment**: the single sheet reveal plus the spine-like chapter numbering, not a hero graphic.
+- **Chosen direction**: Impeccable code-led redesign, **Site Catalog** — official light theme, the active site's accent, wash and logo switching via `data-site`, a tinted manga catalog header with a book mark, chapters left and settings right; see `DESIGN.md`.
+- **Memorable moment**: the screen changing into the active site's light palette and logo while clearly reading as a manga chapter downloader.
 - **Constraints**: MV3 CSP, no network fonts/scripts, all existing IDs and behaviour preserved, Russian copy, offline preview.
-- **Unresolved**: none; user delegated the direction choice.
+- **Unresolved**: none; the user picked Site Catalog on the light-and-calm round.

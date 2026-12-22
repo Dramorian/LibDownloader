@@ -113,9 +113,24 @@
   };
   const WINDOWS_RESERVED = /^(con|prn|aux|nul|com[1-9]|lpt[1-9])$/i;
 
+  // Ссылку без схемы («mangalib.me/ru/7965--…») README обещает принимать,
+  // поэтому для неё пробуем https:// перед обычным разбором.
+  function parseUrlLoose(input) {
+    const text = String(input || '').trim();
+    if (!text) return null;
+    try { return new URL(text); } catch (_) { /* ниже попробуем без схемы */ }
+    if (/^[a-z][a-z0-9+.-]*:/i.test(text)) return null;
+    if (!/^(?:[\w-]+\.)+[a-z]{2,}(?:[/?#]|:\d+)/i.test(text)) return null;
+    try { return new URL(`https://${text}`); } catch (_) { return null; }
+  }
+
   function detectSite(input) {
     let hostname = '';
-    try { hostname = new URL(String(input || '').trim()).hostname; } catch (_) { return null; }
+    try { hostname = new URL(String(input || '').trim()).hostname; } catch (_) {
+      const loose = parseUrlLoose(input);
+      if (!loose) return null;
+      hostname = loose.hostname;
+    }
     for (const site of Object.values(SITE_PROFILES)) {
       if (site.host.test(hostname)) return { ...site };
     }
@@ -157,18 +172,16 @@
 
   function originFrom(input, fallback) {
     const fallbackOrigin = fallback || DEFAULT_ORIGIN;
-    try {
-      const url = new URL(String(input || '').trim());
-      if (url.protocol === 'https:' && isSupportedHost(url.hostname)) return url.origin;
-    } catch (_) { /* это может быть голый slug */ }
+    const url = parseUrlLoose(input);
+    if (url && url.protocol === 'https:' && isSupportedHost(url.hostname)) return url.origin;
     return fallbackOrigin;
   }
 
   function parseSlug(input) {
     const raw = String(input || '').trim();
     if (!raw) return null;
-    try {
-      const url = new URL(raw);
+    const url = parseUrlLoose(raw);
+    if (url) {
       // Схема важна: javascript:/data:/ftp: не должны превращаться в slug.
       if (url.protocol !== 'http:' && url.protocol !== 'https:') return null;
       if (!isSupportedHost(url.hostname)) return null;
@@ -181,11 +194,10 @@
       if (mangaIndex >= 0 && parts[mangaIndex + 1]) return parts[mangaIndex + 1];
       const candidate = parts.find((part) => !LOCALES.has(part.toLowerCase()) && !/^(read|chapter|chapters|v\d+|c[\d.]+)$/i.test(part));
       return candidate || null;
-    } catch (_) {
-      // Разрешаем вручную ввести только сам slug вида "7965--chainsaw-man".
-      if (/^[\w%.-]+--[\w%.-]+$/.test(raw) && !/[\/\\:]/.test(raw)) return raw;
-      return null;
     }
+    // Разрешаем вручную ввести только сам slug вида "7965--chainsaw-man".
+    if (/^[\w%.-]+--[\w%.-]+$/.test(raw) && !/[\/\\:]/.test(raw)) return raw;
+    return null;
   }
 
   function parseReadTarget(input) {

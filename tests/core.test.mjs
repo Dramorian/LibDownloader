@@ -4,10 +4,24 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createRequire } from 'node:module';
+import { execFileSync } from 'node:child_process';
 
 const require = createRequire(import.meta.url);
 const C = require('../core.js');
 const enc = new TextEncoder();
+
+// На Windows python3 может быть заглушкой Microsoft Store; рабочий бинарник может называться python.
+function pythonCommand() {
+  for (const bin of ['python3', 'python']) {
+    try { execFileSync(bin, ['-c', 'import zipfile'], { stdio: 'ignore' }); return bin; } catch (_) { /* пробуем следующий */ }
+  }
+  return null;
+}
+const PYTHON = pythonCommand();
+function pythonRun(args) {
+  const out = execFileSync(PYTHON, args, { encoding: 'utf8', env: { ...process.env, PYTHONIOENCODING: 'utf-8' } });
+  return out.replace(/\r\n/g, '\n');
+}
 
 test('parseSlug: MangaLib, SlashLib, читалка и голый slug', () => {
   assert.equal(C.parseSlug('https://mangalib.me/ru/7965--chainsaw-man'), '7965--chainsaw-man');
@@ -23,6 +37,13 @@ test('parseSlug: MangaLib, SlashLib, читалка и голый slug', () => {
   );
   assert.equal(C.parseSlug('7965--chainsaw-man'), '7965--chainsaw-man');
   assert.equal(C.parseSlug('https://example.com/7965--chainsaw-man'), null);
+  // Ссылка без схемы: README обещает её принимать.
+  assert.equal(C.parseSlug('mangalib.me/ru/7965--chainsaw-man'), '7965--chainsaw-man');
+  assert.equal(C.parseSlug('v2.shlib.life/ru/manga/87161--san-da'), '87161--san-da');
+  assert.equal(C.parseSlug('example.com/7965--chainsaw-man'), null);
+  assert.equal(C.detectSite('mangalib.me/ru/7965--chainsaw-man').key, 'manga');
+  assert.equal(C.detectSite('v2.shlib.life/ru/manga/87161--san-da').key, 'slash');
+  assert.equal(C.originFrom('mangalib.org/ru/7965--chainsaw-man'), 'https://mangalib.org');
 });
 
 test('профили сайтов: разные Site-Id, API и CDN', () => {
@@ -144,7 +165,8 @@ test('buildComicInfo экранирует XML и поддерживает общ
   assert.match(xml, /<Summary>0001-0002\tГлава &amp; &lt;1&gt;<\/Summary>/);
 });
 
-test('buildZipBytes: вложенный CBZ внутри общего ZIP', async () => {
+test('buildZipBytes: вложенный CBZ внутри общего ZIP', async (t) => {
+  if (!PYTHON) return t.skip('Python не найден: независимую проверку zipfile пропускаем');
   const inner = C.buildZipBytes([
     { name: '001.jpg', data: enc.encode('PAGE') },
     { name: 'ComicInfo.xml', data: enc.encode('<ComicInfo/>') },
@@ -160,7 +182,7 @@ test('buildZipBytes: вложенный CBZ внутри общего ZIP', asyn
   const archive = path.join(dir, 'batch.zip');
   fs.writeFileSync(archive, outer);
   try {
-    const output = (await import('node:child_process')).execFileSync('python3', [
+    const output = pythonRun([
       '-c',
       'import sys,zipfile,io; z=zipfile.ZipFile(sys.argv[1]); print(z.testzip()); print("\\n".join(z.namelist())); i=zipfile.ZipFile(io.BytesIO(z.read("глава 1.cbz"))); print(i.testzip()); print("\\n".join(i.namelist()))',
       archive,
@@ -171,7 +193,7 @@ test('buildZipBytes: вложенный CBZ внутри общего ZIP', asyn
     assert.match(output, /001\.jpg/);
     assert.match(output, /ComicInfo\.xml/);
   } catch (err) {
-    if (err && err.status !== 127) throw err;
+    if (err && err.status !== 127 && err.status !== 9009) throw err;
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -181,7 +203,8 @@ test('crc32 совпадает с эталоном для "123456789"', () => {
   assert.equal(C.crc32(enc.encode('123456789')), 0xcbf43926);
 });
 
-test('buildZip создаёт читаемый STORED-архив с UTF-8 именами', async () => {
+test('buildZip создаёт читаемый STORED-архив с UTF-8 именами', async (t) => {
+  if (!PYTHON) return t.skip('Python не найден: независимую проверку zipfile пропускаем');
   const page = enc.encode('HELLO-MANGA-PAGE');
   const info = enc.encode('<ComicInfo/>');
   const blob = C.buildZip([
@@ -223,16 +246,14 @@ test('buildZip создаёт читаемый STORED-архив с UTF-8 име
   const cbz = path.join(dir, 'chapter.cbz');
   fs.writeFileSync(cbz, buffer);
   try {
-    const output = (await import('node:child_process')).execFileSync(
-      'python3',
-      ['-c', 'import sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); print(z.testzip()); print("\\n".join(z.namelist()))', cbz],
+    const output = pythonRun(['-c', 'import sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); print(z.testzip()); print("\\n".join(z.namelist()))', cbz],
       { encoding: 'utf8' },
     );
     assert.match(output, /^None\n/);
     assert.match(output, /папка\/страница\.png/);
   } catch (err) {
     // Python может отсутствовать; ручной разбор ZIP выше уже прошёл.
-    if (err && err.status !== 127) throw err;
+    if (err && err.status !== 127 && err.status !== 9009) throw err;
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
@@ -299,7 +320,8 @@ test('ZIP: части, лимит записей и вложенные имен�
   assert.equal(C.uniqueEntryName('глава.cbz', used), 'глава (3).cbz');
 });
 
-test('архивы: папки по главам, плоский, вложенные CBZ и частичная глава', async () => {
+test('архивы: папки по главам, плоский, вложенные CBZ и частичная глава', async (t) => {
+  if (!PYTHON) return t.skip('Python не найден: независимую проверку zipfile пропускаем');
   const page = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 1, 2, 3, 4]);
   const chapter = (number, partial) => ({
     files: [{ name: '001.jpg', ext: 'jpg', bytes: page }, { name: '002.jpg', ext: 'jpg', bytes: page }],
@@ -333,7 +355,7 @@ test('архивы: папки по главам, плоский, вложенн
     for (const [name, entries] of Object.entries(cases)) {
       const file = path.join(dir, `${name}.zip`);
       fs.writeFileSync(file, C.buildZipBytes(entries));
-      const out = (await import('node:child_process')).execFileSync('python3', [
+      const out = pythonRun([
         '-c',
         'import sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; print(len(z.namelist())); print(z.read("chapters.txt").decode())',
         file,
@@ -343,7 +365,7 @@ test('архивы: папки по главам, плоский, вложенн
       if (name === 'nested') {
         const inner = C.buildZipBytes(C.chapterZipFiles(chapters[0]));
         fs.writeFileSync(path.join(dir, 'inner.cbz'), inner);
-        const innerOut = (await import('node:child_process')).execFileSync('python3', [
+        const innerOut = pythonRun([
           '-c', 'import sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); assert z.testzip() is None; print(",".join(z.namelist()))',
           path.join(dir, 'inner.cbz'),
         ], { encoding: 'utf8' });
@@ -351,7 +373,7 @@ test('архивы: папки по главам, плоский, вложенн
       }
     }
   } catch (err) {
-    if (err && err.status !== 127) throw err;
+    if (err && err.status !== 127 && err.status !== 9009) throw err;
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

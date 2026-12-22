@@ -1,0 +1,255 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T21:08:50Z",
+  "title": "Design System: Lib Downloader",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "surface",
+        "displayName": "Ground",
+        "canonical": "#f2f2f3"
+      },
+      "panel": {
+        "role": "surface",
+        "displayName": "Panel",
+        "canonical": "#ffffff"
+      },
+      "panel-2": {
+        "role": "surface",
+        "displayName": "Panel 2",
+        "canonical": "#f7f7f8"
+      },
+      "ink": {
+        "role": "text",
+        "displayName": "Ink",
+        "canonical": "#212529"
+      },
+      "ink-2": {
+        "role": "text",
+        "displayName": "Ink 2",
+        "canonical": "#4a4f54"
+      },
+      "muted": {
+        "role": "text",
+        "displayName": "Muted",
+        "canonical": "#5f6468"
+      },
+      "muted-2": {
+        "role": "text",
+        "displayName": "Muted 2",
+        "canonical": "#6b7075"
+      },
+      "rule": {
+        "role": "border",
+        "displayName": "Rule",
+        "canonical": "#e5e5e5"
+      },
+      "rule-2": {
+        "role": "border",
+        "displayName": "Rule 2",
+        "canonical": "#dcdee2"
+      },
+      "rule-hover": {
+        "role": "border",
+        "displayName": "Rule hover",
+        "canonical": "#c4c8cc"
+      },
+      "accent": {
+        "role": "accent",
+        "displayName": "Accent (site-switched; MangaLib value shown)",
+        "canonical": "#ff9100"
+      },
+      "accent-text": {
+        "role": "accent",
+        "displayName": "Accent Text (site-switched; MangaLib value shown)",
+        "canonical": "#a65a00"
+      },
+      "accent-fill": {
+        "role": "accent",
+        "displayName": "Accent Fill (site-switched; MangaLib value shown)",
+        "canonical": "#ff9100"
+      },
+      "accent-deep": {
+        "role": "accent",
+        "displayName": "Accent Deep (site-switched; MangaLib value shown)",
+        "canonical": "#f57c00"
+      },
+      "accent-ink": {
+        "role": "accent",
+        "displayName": "Accent Ink (site-switched; MangaLib value shown)",
+        "canonical": "#1a1206"
+      },
+      "accent-wash": {
+        "role": "accent",
+        "displayName": "Accent Wash (site-switched; MangaLib value shown)",
+        "canonical": "#fff3e0"
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Danger",
+        "canonical": "#b3261e"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Title of the loaded series and the idle Тайтл heading in the hero only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Workspace panel heading (Главы и настройки)."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Page default and general running text, 14px."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form field labels, chips, progress labels and table head at 11px to 12px."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Chapter codes, slug, selection count, suggestion metadata and API host."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "The three hero counts (глав, доступно, закрыто), tabular."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "state-transition",
+        "value": "120ms ease-out",
+        "purpose": "Colour, border and transform steps on buttons, inputs, suggestions and chapter rows. State only; no page-load motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "prefers-reduced-motion: reduce collapses transition and animation durations."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack",
+        "value": "920px"
+      },
+      {
+        "name": "phone",
+        "value": "760px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single accent-filled action of an action bar (Скачать выбранные).",
+      "html": "<button class='ds-btn-primary' type='button'>Скачать выбранные</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--accent-fill); border-radius: var(--radius-control); background: var(--accent-fill); color: var(--accent-ink); font: 600 13px/1.1 var(--font-body); white-space: nowrap; cursor: pointer; transition: background-color 120ms ease-out, border-color 120ms ease-out, transform 120ms ease-out; } .ds-btn-primary:hover:not(:disabled) { background: var(--accent-deep); border-color: var(--accent-deep); } .ds-btn-primary:active:not(:disabled) { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; } .ds-btn-primary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet white control for selection helpers and Stop; never accent-filled.",
+      "html": "<button class='ds-btn-secondary' type='button'>Выбрать все</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--rule-2); border-radius: var(--radius-control); background: var(--panel); color: var(--ink); font: 500 13px/1.1 var(--font-body); white-space: nowrap; cursor: pointer; transition: background-color 120ms ease-out, border-color 120ms ease-out, transform 120ms ease-out; } .ds-btn-secondary:hover:not(:disabled) { background: var(--panel-2); border-color: var(--rule-hover); } .ds-btn-secondary:active:not(:disabled) { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; } .ds-btn-secondary:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Subtle Button",
+      "kind": "button",
+      "refersTo": "button-subtle",
+      "description": "Underlined text action for the Обновить доступ refresh.",
+      "html": "<button class='ds-btn-subtle' type='button'>Обновить доступ</button>",
+      "css": ".ds-btn-subtle { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border: 1px solid transparent; border-radius: var(--radius-control); background: transparent; color: var(--muted); font: 500 13px/1.1 var(--font-body); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; white-space: nowrap; cursor: pointer; transition: color 120ms ease-out; } .ds-btn-subtle:hover:not(:disabled) { color: var(--accent-text); } .ds-btn-subtle:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; } .ds-btn-subtle:disabled { opacity: 0.55; cursor: not-allowed; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "text-input",
+      "description": "White 40px field for the title link or slug in the source row.",
+      "html": "<input class='ds-input' type='text' placeholder='Ссылка на тайтл или slug'>",
+      "css": ".ds-input { width: 100%; min-width: 0; height: 40px; padding: 0 11px; color: var(--ink); background: var(--panel); border: 1px solid var(--rule-2); border-radius: var(--radius-control); font: 400 13px/1.2 var(--font-body); outline: 2px solid transparent; outline-offset: -3px; transition: background-color 120ms ease-out; } .ds-input::placeholder { color: var(--muted-2); opacity: 1; } .ds-input:hover { background: var(--panel-2); } .ds-input:focus-visible { outline-color: var(--accent-text); border-color: var(--accent); } .ds-input:disabled { opacity: 0.55; cursor: not-allowed; }"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Pill label; the Манга chip carries the accent text and a 45% accent border.",
+      "html": "<span class='ds-chip ds-chip-main'>Манга</span>",
+      "css": ".ds-chip { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: var(--radius-pill); background: var(--panel); border: 1px solid var(--rule); color: var(--ink); font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-chip-main { color: var(--accent-text); border-color: color-mix(in oklab, var(--accent) 45%, var(--panel)); font-weight: 600; }"
+    },
+    {
+      "name": "Chapter Row",
+      "kind": "custom",
+      "description": "48px chapter row on the shared grid; a selected row takes the accent wash, hover takes the panel-2 fill.",
+      "html": "<div class='ds-row ds-row-selected'><input class='ds-check' type='checkbox' checked aria-label='Глава 12'><span class='ds-num'>12</span><span class='ds-name'>Название главы</span><span class='ds-branch'>Перевод</span><span class='ds-badge'>2 пер.</span></div>",
+      "css": ".ds-row { display: grid; grid-template-columns: 34px 112px minmax(0, 1fr) 160px 64px; gap: 12px; align-items: center; min-height: 48px; padding: 6px 16px; border-bottom: 1px solid var(--rule); transition: background-color 120ms ease-out; } .ds-row:hover { background: var(--panel-2); } .ds-row-selected { background: var(--accent-wash); } .ds-check { width: 17px; height: 17px; margin: 0; accent-color: var(--accent-fill); cursor: pointer; } .ds-check:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; } .ds-num { font: 500 12px/1.3 var(--font-mono); font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; } .ds-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-size: 13px; font-weight: 500; } .ds-branch { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 12px; } .ds-badge { justify-self: end; font-size: 11px; font-weight: 500; color: var(--muted); white-space: nowrap; } .ds-row-selected .ds-badge { color: var(--accent-text); }"
+    },
+    {
+      "name": "Hero",
+      "kind": "card",
+      "refersTo": "hero",
+      "description": "Tinted accent-wash band with the book cover, title, Манга chip and three right-aligned facts.",
+      "html": "<section class='ds-hero'><div class='ds-hero-top'><div class='ds-title-block'><div class='ds-cover' aria-hidden='true'></div><div><h3 class='ds-title'>Санда</h3><span class='ds-slug'>87161--san-da</span><div class='ds-meta'><span class='ds-chip ds-chip-main'>Манга</span></div></div></div><div class='ds-facts'><div class='ds-fact'><strong>0</strong><span>глав</span></div><div class='ds-fact'><strong>0</strong><span>доступно</span></div><div class='ds-fact'><strong>0</strong><span>закрыто</span></div></div></div></section>",
+      "css": ".ds-hero { background: var(--accent-wash); border: 1px solid color-mix(in oklab, var(--accent) 32%, var(--panel)); border-radius: var(--radius-card); padding: 16px 20px; } .ds-hero-top { display: flex; align-items: center; justify-content: space-between; gap: 18px; } .ds-title-block { display: flex; align-items: center; gap: 14px; min-width: 0; } .ds-cover { width: 52px; height: 66px; border-radius: 6px; flex-shrink: 0; background: var(--panel); border: 1px solid var(--accent); } .ds-title { font-size: 28px; font-weight: 600; line-height: 1.05; letter-spacing: -0.02em; color: var(--ink); } .ds-slug { display: block; margin-top: 2px; font: 500 12px/1.4 var(--font-mono); color: var(--ink-2); overflow-wrap: anywhere; } .ds-meta { margin-top: 7px; } .ds-facts { display: flex; gap: 18px; } .ds-fact { text-align: right; } .ds-fact strong { display: block; font-size: 24px; font-weight: 600; line-height: 1; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; color: var(--ink); } .ds-fact span { display: block; margin-top: 3px; font-size: 11px; color: var(--ink-2); } .ds-chip { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: var(--radius-pill); background: var(--panel); border: 1px solid var(--rule); color: var(--ink); font-size: 11px; font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-chip-main { color: var(--accent-text); border-color: color-mix(in oklab, var(--accent) 45%, var(--panel)); font-weight: 600; }"
+    },
+    {
+      "name": "Status Error",
+      "kind": "custom",
+      "refersTo": "status-error",
+      "description": "Plain 12px status line in the hero; errors switch to the danger colour. Success uses accent text.",
+      "html": "<p class='ds-status ds-status-error' role='status'>Тайтл не найден (404).</p>",
+      "css": ".ds-status { font-size: 12px; line-height: 1.45; color: var(--accent-text); } .ds-status-error { color: var(--danger); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Site Catalog",
+    "overview": "Lib Downloader is a light, calm **Operate** screen that looks like the catalog page of the site the reader is already browsing. It uses the official light theme of MangaLib, SlashLib and HentaiLib (`#f2f2f3` ground, white panels, `#212529` ink) and switches its accent, tinted hero wash and logo with the active site (`:root[data-site]`). The word \"Манга\", the chapter/volume/translation vocabulary, the cover-like book mark and the site logo make it read as a manga downloader for that site at first glance, not as a generic admin table.\n\nRejected on purpose: the dark tracking dashboard, retro print and stationery costumes, fan-page decoration, generic grey admin tables with an unrelated blue primary, and flashy motion.",
+    "keyCharacteristics": [
+      "Official light neutrals with one site accent per profile: MangaLib orange `#ff9100`, SlashLib pink `#d81b60`, HentaiLib red `#f44336` (its accent fill is the darker `#d32f2f`, see Colors).",
+      "Quiet white panels, 1px hairlines, 12px cards, no shadows, calm spacing.",
+      "Real data only: chapter rows, counts, Site-Id, API host, status and log.",
+      "IBM Plex Sans for the interface; IBM Plex Mono for chapter codes, slug, selection count, suggestion metadata, step numerals and the API host.",
+      "State-only motion at 120ms; none on load."
+    ],
+    "rules": [
+      {
+        "name": "The Site Skin Rule",
+        "body": "Only the six accent tokens and the `#site-logo` image change between sites; layout, type and surfaces stay identical. `updateSiteBadge()` in `app.js` is the single site-change function: it sets the site badge text, `document.documentElement.dataset.site`, the logo `src` and `alt` (`logos/mangalib.png`, `logos/slashlib.png`, `logos/hentailib.png`) and the source link `href` and text. `applySite()`, `loadTitle()`, `readPageContext()` and `init()` all route through it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every counted number set in Plex Sans (chips, hero facts, progress labels, chapter codes, step numerals) uses `font-variant-numeric: tabular-nums`. The selection count and suggestion metadata are Plex Mono, which is fixed-width, and do not set the property explicitly.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Do take every colour from the `:root` tokens; raw colour values appear only in the `:root` and `:root[data-site]` blocks (tested).",
+      "Do use `--accent-fill` for the single primary action and `--accent-text` for links, status and focus.",
+      "Do keep chapter rows at least 48px on the shared grid (tested).",
+      "Do keep `Манга`, volume/chapter codes, translation teams and the site logo visible so the screen reads as a manga downloader for that site.",
+      "Do keep the primary and secondary buttons and the source-row inputs at 40px; the denser heights (34px chapter toolbar, 36px settings fields, 32px translation select) belong only to their dense rows.",
+      "Do use `var(--radius-pill)` for pills."
+    ],
+    "donts": [
+      "Don't use gradients, `backdrop-filter`, `filter: blur()` or `text-transform: uppercase` (tested).",
+      "Don't write `transition: all`, transition the progress `width`, or add `@keyframes` (tested).",
+      "Don't dim closed chapter rows with `opacity`; use the muted colour, the strike-through and the pill. Opacity 0.55 is reserved for disabled controls.",
+      "Don't add `border-left` accent stripes.",
+      "Don't introduce a second accent hue or a blue primary.",
+      "Don't use inline `style=` attributes or `on*` handlers; the CSP is `style-src 'self'` and `script-src 'self'`.",
+      "Don't load network fonts, scripts or images.",
+      "Don't add section numerals (`01 / 02`), arrows (`→`, `↗`) or middle dots (`·`) to markup or dynamic text (tested). The 1 to 3 counters in `Порядок работы` are ordered-step numbers generated by CSS, not section numerals.",
+      "Don't show a second set of hero counts; the chapter and closed counts stay `.sr-only`."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "506f6b7d5574266f3f0c54a02411d29eadc04e061296f47dcdaaa2389ab1ce69"
+  }
+}
