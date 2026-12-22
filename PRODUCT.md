@@ -14,9 +14,10 @@ Select chapters and translations, then receive **one archive** at the end — or
 
 ## Modes and states
 
-Impeccable would call this an **Operate** surface. Important states:
+This is an **Operate** surface. Important states:
 
 - idle / no title yet;
+- loading the title and chapter list;
 - title loaded, chapter list visible;
 - downloading, with overall and per-page progress;
 - stopped, with a partial archive;
@@ -30,8 +31,8 @@ All existing behaviour, IDs, Russian copy, download formats, `Site-Id`/Bearer ha
 
 ## Success looks like
 
-The interface reads like a library circulation slip: one sheet, one clear column of work, chapter rows that are easy to scan, no decorative containers, and no need to consult metadata to understand the archive structure.
+A modern manga-tool screen that already feels like the site the visitor came from: official dark palette, the site's own accent colour and logo, a chapter matrix and real counts at a glance, and a dense chapter table that stays the working centre. No retro print costume, no generic SaaS admin, no fan-page decoration.
 
 ## What would feel wrong
 
-A dark purple SaaS dashboard, gradient hero, equal card grid, glass panels, template eyebrows, generic system fonts, or any redesign that hides the chapter list behind "modern" chrome.
+A grey stock admin table with an unrelated blue primary, a retro print or stationery skin, a manga fan-page costume, flashy motion, or any redesign that slows down scanning chapter numbers, statuses and progress.

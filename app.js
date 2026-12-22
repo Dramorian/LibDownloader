@@ -6,6 +6,14 @@
 const C = globalThis.MLCore;
 if (!C) throw new Error('core.js не загружен');
 
+// Логотипы сайтов лежат локально: CSP не тянет внешние ресурсы, а активный
+// сайт определяет и логотип, и акцентную палитру интерфейса.
+const SITE_LOGOS = {
+  manga: 'logos/mangalib.png',
+  slash: 'logos/slashlib.png',
+  hentai: 'logos/hentailib.png',
+};
+
 const SERVER_PRIORITY = ['compress', 'download', 'secondary', 'main'];
 const SPEEDS = {
   gentle: { concurrency: 2, delay: 300, chapterPause: 1200 },
@@ -72,6 +80,18 @@ const dom = {
   siteBadge: $('#site-badge'),
   apiHost: $('#api-host'),
   sourceLink: $('#source-link'),
+  siteLogo: $('#site-logo'),
+  matrixWrap: $('#chapter-matrix'),
+  matrixCells: $('#chapter-matrix-cells'),
+  statTotal: $('#stat-total'),
+  statAvailable: $('#stat-available'),
+  statClosed: $('#stat-closed'),
+  barAvailable: $('#bar-available'),
+  barSelected: $('#bar-selected'),
+  barClosed: $('#bar-closed'),
+  barAvailableN: $('#bar-available-n'),
+  barSelectedN: $('#bar-selected-n'),
+  barClosedN: $('#bar-closed-n'),
   titleCard: $('#title-card'),
   suggestions: $('#suggestions'),
   titleName: $('#title-name'),
@@ -183,18 +203,23 @@ function updateStartState() {
 
 function updateApiHost() {
   if (!state.apiBase) {
-    dom.apiHost.textContent = 'API: —';
+    dom.apiHost.textContent = 'не определён';
     return;
   }
   try {
-    dom.apiHost.textContent = `API: ${new URL(state.apiBase).hostname}`;
+    dom.apiHost.textContent = new URL(state.apiBase).hostname;
   } catch (_) {
-    dom.apiHost.textContent = 'API: —';
+    dom.apiHost.textContent = 'не определён';
   }
 }
 
 function updateSiteBadge() {
-  dom.siteBadge.textContent = `Сайт: ${state.siteName}, Site-Id ${state.siteId}`;
+  dom.siteBadge.textContent = `${state.siteName}, Site-Id ${state.siteId}`;
+  document.documentElement.dataset.site = state.siteKey;
+  if (dom.siteLogo) {
+    dom.siteLogo.src = SITE_LOGOS[state.siteKey] || SITE_LOGOS.manga;
+    dom.siteLogo.alt = state.siteName;
+  }
 }
 
 function updateTitleCard() {
@@ -266,7 +291,7 @@ function buildRefererRule() {
 }
 
 async function ensureRefererRules() {
-  if (!chrome.declarativeNetRequest || !chrome.declarativeNetRequest.updateDynamicRules) return;
+  if (typeof chrome === 'undefined' || !chrome.declarativeNetRequest || !chrome.declarativeNetRequest.updateDynamicRules) return;
   await chrome.declarativeNetRequest.updateDynamicRules({
     removeRuleIds: [RULE_ID],
     addRules: [buildRefererRule()],
@@ -275,7 +300,7 @@ async function ensureRefererRules() {
 
 // Вызывается строго из обработчика клика: permissions.request требует user gesture.
 function requestHostAccess() {
-  if (!chrome.permissions || !chrome.permissions.request) {
+  if (typeof chrome === 'undefined' || !chrome.permissions || !chrome.permissions.request) {
     state.accessPromise = Promise.resolve(true);
     return;
   }
@@ -291,7 +316,7 @@ function requestHostAccess() {
 // Какие из нужных origin ещё не выданы. Список серверов меняется после /constants,
 // поэтому проверять его нужно заново перед скачиванием, а не только по клику.
 async function missingOrigins() {
-  if (!chrome.permissions || !chrome.permissions.contains) return [];
+  if (typeof chrome === 'undefined' || !chrome.permissions || !chrome.permissions.contains) return [];
   const origins = allOrigins();
   const missing = [];
   for (const origin of origins) {
@@ -396,6 +421,7 @@ function isCurrentSiteTabUrl(value) {
 }
 
 async function findSourceTab() {
+  if (typeof chrome === 'undefined' || !chrome.tabs) return null;
   // Запасные запросы должны идти только из вкладки того же сайта:
   // иначе origin/Referer/CORS и cookies окажутся от другого профиля.
   if (state.bridgeTabId != null) {
@@ -922,12 +948,13 @@ function saveBlob(blob, filename) {
     let timer = null;
     let listener = null;
 
-    function finish(err, id) {
+    function finish(err, id, keepUrl = false) {
       if (settled) return;
       settled = true;
       if (timer) clearTimeout(timer);
       if (listener) chrome.downloads.onChanged.removeListener(listener);
-      URL.revokeObjectURL(objectUrl);
+      // При таймауте Chrome может всё ещё дописывать файл: Blob-URL не отзываем.
+      if (!keepUrl) URL.revokeObjectURL(objectUrl);
       if (err) reject(err);
       else resolve(id);
     }
@@ -954,8 +981,8 @@ function saveBlob(blob, filename) {
       // Если событие состояния потеряно, не держим promise вечно — но и не врём
       // «Готово»: Blob-URL остаётся живым, а статус говорит, что файл не подтверждён.
       timer = setTimeout(() => {
-        finish(new Error('Chrome не подтвердил сохранение файла за 60 секунд. Проверьте папку загрузок.'), downloadId);
-      }, 60000);
+        finish(new Error('Chrome не подтвердил сохранение файла за 3 минуты. Проверьте папку загрузок.'), downloadId, true);
+      }, 180000);
     });
   });
 }
@@ -1124,9 +1151,48 @@ function applyFilter() {
   }
 }
 
+function renderMatrix() {
+  const total = state.chapters.length;
+  const available = state.chapters.filter((chapter) => chapter.available).length;
+  const closed = total - available;
+  const cells = document.createDocumentFragment();
+  state.chapters.forEach((chapter, index) => {
+    const cell = document.createElement('span');
+    cell.className = `matrix__cell${chapter.available ? '' : ' is-closed'}`;
+    cell.dataset.index = String(index);
+    cell.title = C.chapterLabel(chapter);
+    cell.textContent = String(index + 1);
+    cells.append(cell);
+  });
+  dom.matrixCells.replaceChildren(cells);
+  dom.matrixWrap.hidden = total === 0;
+  dom.statTotal.textContent = String(total);
+  dom.statAvailable.textContent = String(available);
+  dom.statClosed.textContent = String(closed);
+  dom.barAvailableN.textContent = String(available);
+  dom.barClosedN.textContent = String(closed);
+  dom.barAvailable.value = total ? available / total : 0;
+  dom.barClosed.value = total ? closed / total : 0;
+  updateMatrixSelection();
+}
+
+function updateMatrixSelection() {
+  const total = state.chapters.length;
+  let selected = 0;
+  for (const cell of dom.matrixCells.children) {
+    const box = dom.list.querySelector(`.chapter-check[data-index="${cell.dataset.index}"]`);
+    const on = !!(box && box.checked && !box.disabled);
+    cell.classList.toggle('is-on', on);
+    if (on) selected += 1;
+  }
+  dom.barSelectedN.textContent = String(selected);
+  dom.barSelected.value = total ? selected / total : 0;
+}
+
 function updateSelectionCount() {
   const count = $$('.chapter-check').filter((checkbox) => checkbox.checked && !checkbox.disabled).length;
   dom.selectedCount.textContent = `Выбрано: ${count}`;
+  updateMatrixSelection();
 }
 
 function onChapterClick(event, index) {
@@ -1249,6 +1315,7 @@ function renderChapters() {
   });
 
   dom.list.replaceChildren(fragment);
+  renderMatrix();
   applyFilter();
   updateSelectionCount();
 }
@@ -1276,12 +1343,15 @@ function applyRange() {
     return;
   }
   const boxes = $$('.chapter-check');
+  let marked = 0;
   boxes.forEach((checkbox, index) => {
-    if (!checkbox.disabled) checkbox.checked = selected.has(index);
+    if (checkbox.disabled) return;
+    checkbox.checked = selected.has(index);
+    if (checkbox.checked) marked += 1;
   });
   state.lastCheckedIndex = null;
   updateSelectionCount();
-  setStatus(`Выделено глав по диапазону: ${selected.size}.`, 'ok');
+  setStatus(`Выделено глав по диапазону: ${marked}.`, 'ok');
 }
 
 function chosenBranch(chapter, index) {
@@ -1355,6 +1425,7 @@ async function loadTitle(input) {
   updateApiHost();
   dom.workspace.hidden = true;
   dom.titleCard.hidden = true;
+  dom.matrixWrap.hidden = true;
   dom.suggestions.hidden = true;
   dom.suggestions.replaceChildren();
   dom.log.replaceChildren();
@@ -1590,7 +1661,7 @@ async function startDownload() {
 const SETTINGS_KEY = 'libdl.settings.v1';
 
 async function loadSettings() {
-  if (!chrome.storage || !chrome.storage.local) return;
+  if (typeof chrome === 'undefined' || !chrome.storage || !chrome.storage.local) return;
   try {
     const stored = await chrome.storage.local.get(SETTINGS_KEY);
     const saved = stored && stored[SETTINGS_KEY];
@@ -1609,7 +1680,7 @@ async function loadSettings() {
 }
 
 function saveSettings() {
-  if (!chrome.storage || !chrome.storage.local) return;
+  if (typeof chrome === 'undefined' || !chrome.storage || !chrome.storage.local) return;
   const payload = {
     format: dom.format.value,
     speed: dom.speed.value,
@@ -1673,19 +1744,21 @@ window.addEventListener('beforeunload', (event) => {
   }
 });
 
-chrome.runtime.onMessage.addListener((message) => {
-  if (!message || message.type !== 'ML_LOAD_URL') return false;
-  if (state.running) {
-    addLog('Новую ссылку нельзя загрузить во время скачивания.', 'err');
+if (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.onMessage) {
+  chrome.runtime.onMessage.addListener((message) => {
+    if (!message || message.type !== 'ML_LOAD_URL') return false;
+    if (state.running) {
+      addLog('Новую ссылку нельзя загрузить во время скачивания.', 'err');
+      return false;
+    }
+    state.sourceTabId = Number(message.tabId) || null;
+    state.bridgeTabId = state.sourceTabId;
+    state.bridgeUnavailable = false;
+    dom.url.value = String(message.url || '');
+    loadTitle(message.url);
     return false;
-  }
-  state.sourceTabId = Number(message.tabId) || null;
-  state.bridgeTabId = state.sourceTabId;
-  state.bridgeUnavailable = false;
-  dom.url.value = String(message.url || '');
-  loadTitle(message.url);
-  return false;
-});
+  });
+}
 
 async function init() {
   const params = new URLSearchParams(location.search);
@@ -1696,12 +1769,14 @@ async function init() {
     state.bridgeTabId = tabId;
   }
   await loadSettings();
+  updateSiteBadge();
+  updateApiHost();
   updateStartState();
   ensureRefererRules().catch((err) => addLog(`DNR: ${humanError(err)}`, 'err'));
   if (url) {
     dom.url.value = url;
     await loadTitle(url);
-  } else {
+  } else if (typeof chrome !== 'undefined' && chrome.tabs) {
     try {
       const tabs = await chrome.tabs.query({ active: true, currentWindow: true });
       const active = tabs && tabs[0];

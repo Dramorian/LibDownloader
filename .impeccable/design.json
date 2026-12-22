@@ -1,0 +1,454 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T20:13:30.023Z",
+  "title": "Design System: Lib Downloader",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "surface",
+        "displayName": "Ground",
+        "canonical": "#0a0a0a",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252525",
+          "#424242",
+          "#616161",
+          "#828282",
+          "#a5a5a5",
+          "#c9c9c9",
+          "#eeeeee"
+        ]
+      },
+      "panel": {
+        "role": "surface",
+        "displayName": "Panel",
+        "canonical": "#1c1c1e",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424244",
+          "#616163",
+          "#828284",
+          "#a5a5a7",
+          "#c9c9cb",
+          "#eeeeef"
+        ]
+      },
+      "panel-2": {
+        "role": "surface",
+        "displayName": "Panel 2",
+        "canonical": "#252527",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424244",
+          "#616163",
+          "#828284",
+          "#a5a5a7",
+          "#c9c9cb",
+          "#eeeeef"
+        ]
+      },
+      "panel-3": {
+        "role": "surface",
+        "displayName": "Panel 3",
+        "canonical": "#303032",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424244",
+          "#616163",
+          "#828284",
+          "#a5a5a7",
+          "#c9c9ca",
+          "#eeeeef"
+        ]
+      },
+      "ink": {
+        "role": "text",
+        "displayName": "Ink",
+        "canonical": "#f5f5f7",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424243",
+          "#616163",
+          "#828284",
+          "#a5a5a6",
+          "#c9c9ca",
+          "#eeeeef"
+        ]
+      },
+      "muted": {
+        "role": "text",
+        "displayName": "Muted",
+        "canonical": "#8a8a8e",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252527",
+          "#424245",
+          "#616164",
+          "#828286",
+          "#a5a5a8",
+          "#c9c9cc",
+          "#eeeef0"
+        ]
+      },
+      "muted-2": {
+        "role": "text",
+        "displayName": "Muted 2",
+        "canonical": "#a1a1a6",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252527",
+          "#424245",
+          "#616165",
+          "#828286",
+          "#a4a4a9",
+          "#c9c9cc",
+          "#eeeef0"
+        ]
+      },
+      "rule": {
+        "role": "border",
+        "displayName": "Rule",
+        "canonical": "#2c2c2e",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424244",
+          "#616163",
+          "#828284",
+          "#a5a5a7",
+          "#c9c9ca",
+          "#eeeeef"
+        ]
+      },
+      "rule-2": {
+        "role": "border",
+        "displayName": "Rule 2",
+        "canonical": "#3a3a3c",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252526",
+          "#424243",
+          "#616163",
+          "#828284",
+          "#a5a5a7",
+          "#c9c9ca",
+          "#eeeeef"
+        ]
+      },
+      "rule-hover": {
+        "role": "border",
+        "displayName": "Rule hover",
+        "canonical": "#4a4a4f",
+        "tonalRamp": [
+          "#0b0b0c",
+          "#252528",
+          "#414146",
+          "#616166",
+          "#828287",
+          "#a4a4a9",
+          "#c9c9cd",
+          "#eeeef1"
+        ]
+      },
+      "accent": {
+        "role": "accent",
+        "displayName": "Accent (site)",
+        "canonical": "#ff9100",
+        "tonalRamp": [
+          "#150700",
+          "#391d01",
+          "#633501",
+          "#8d500c",
+          "#bb6c15",
+          "#e98b2a",
+          "#feb87d",
+          "#ffeada"
+        ],
+        "siteOverrides": {
+          "slash": "#d81b60",
+          "hentai": "#f44336"
+        }
+      },
+      "accent-text": {
+        "role": "accent",
+        "displayName": "Accent text (site)",
+        "canonical": "#ff9100",
+        "tonalRamp": [
+          "#150700",
+          "#391d01",
+          "#633501",
+          "#8d500c",
+          "#bb6c15",
+          "#e98b2a",
+          "#feb87d",
+          "#ffeada"
+        ],
+        "siteOverrides": {
+          "slash": "#f06292",
+          "hentai": "#ff8a80"
+        }
+      },
+      "accent-fill": {
+        "role": "accent",
+        "displayName": "Accent fill (site)",
+        "canonical": "#ff9100",
+        "tonalRamp": [
+          "#150700",
+          "#391d01",
+          "#633501",
+          "#8d500c",
+          "#bb6c15",
+          "#e98b2a",
+          "#feb87d",
+          "#ffeada"
+        ],
+        "siteOverrides": {
+          "slash": "#d81b60",
+          "hentai": "#d32f2f"
+        }
+      },
+      "accent-deep": {
+        "role": "accent",
+        "displayName": "Accent deep (site)",
+        "canonical": "#f57c00",
+        "tonalRamp": [
+          "#170600",
+          "#3c1b02",
+          "#673103",
+          "#954902",
+          "#c66405",
+          "#ef8637",
+          "#feb78a",
+          "#ffeadd"
+        ],
+        "siteOverrides": {
+          "slash": "#c2185b",
+          "hentai": "#b71c1c"
+        }
+      },
+      "accent-ink": {
+        "role": "accent",
+        "displayName": "Accent ink (site)",
+        "canonical": "#1a1206",
+        "tonalRamp": [
+          "#0e0b07",
+          "#2a241c",
+          "#494135",
+          "#6a6051",
+          "#8b8172",
+          "#ada496",
+          "#cfc8bd",
+          "#f2eee7"
+        ],
+        "siteOverrides": {
+          "slash": "#ffffff",
+          "hentai": "#ffffff"
+        }
+      },
+      "danger": {
+        "role": "status",
+        "displayName": "Danger",
+        "canonical": "#ff6961",
+        "tonalRamp": [
+          "#1f0001",
+          "#4c0206",
+          "#80020e",
+          "#b11e22",
+          "#da4944",
+          "#f9786f",
+          "#feb3ab",
+          "#fee9e6"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Chapter title only (#title-name). Requests 700; the shipped Sans has no 700 face, so 600 renders."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings: #source-heading and the workspace heading."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Page default text and the notes summary."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Field labels, status text, table header, toolbar and branch controls."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Chapter numbers, title slug, suggestion metadata, step counters (IBM Plex Mono)."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "The three large hero counts, tabular figures."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "state-step",
+        "value": "120ms ease-out",
+        "purpose": "Colour, border, background and transform changes on buttons, rows, suggestions and inputs. Reduced-motion collapses it to 0.01ms."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "workspace-stack",
+        "value": "1040px"
+      },
+      {
+        "name": "sidebar-stack",
+        "value": "860px"
+      },
+      {
+        "name": "chapter-restack",
+        "value": "760px"
+      },
+      {
+        "name": "steps-stack",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The single accent action in an action bar; 40px, accent fill.",
+      "html": "<button class=\"ds-btn ds-btn-primary\" type=\"button\">Скачать выбранные</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--rule-2); border-radius: var(--radius-control); background: var(--panel-2); color: var(--ink); font: 500 13px/1.1 var(--font-body); cursor: pointer; transition: background-color 120ms ease-out, border-color 120ms ease-out, transform 120ms ease-out; } .ds-btn-primary { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); font-weight: 600; } .ds-btn-primary:hover:not(:disabled) { background: var(--accent-deep); border-color: var(--accent-deep); } .ds-btn-primary:active:not(:disabled) { transform: translateY(1px); } .ds-btn-primary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; } .ds-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Quiet panel control for every non-primary action, including the destructive Stop.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\" type=\"button\">Остановить</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 0 14px; border: 1px solid var(--rule-2); border-radius: var(--radius-control); background: var(--panel-2); color: var(--ink); font: 500 13px/1.1 var(--font-body); cursor: pointer; transition: background-color 120ms ease-out, border-color 120ms ease-out, transform 120ms ease-out; } .ds-btn-secondary:hover:not(:disabled) { background: var(--panel-3); border-color: var(--rule-hover); } .ds-btn-secondary:active:not(:disabled) { transform: translateY(1px); } .ds-btn-secondary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; } .ds-btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }"
+    },
+    {
+      "name": "Subtle Button",
+      "kind": "button",
+      "refersTo": "button-subtle",
+      "description": "Unboxed underlined text action, for example the access refresh.",
+      "html": "<button class=\"ds-btn-subtle\" type=\"button\">Обновить доступ</button>",
+      "css": ".ds-btn-subtle { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1px solid transparent; background: transparent; color: var(--muted); font: 500 13px/1.1 var(--font-body); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; cursor: pointer; } .ds-btn-subtle:hover:not(:disabled) { color: var(--accent-text); } .ds-btn-subtle:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; } .ds-btn-subtle:disabled { opacity: 0.55; cursor: not-allowed; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "text-input",
+      "description": "Sunken field for the title link or slug; 40px, panel-2 fill, accent focus border.",
+      "html": "<input class=\"ds-input\" type=\"text\" placeholder=\"Ссылка или slug тайтла\">",
+      "css": ".ds-input { width: 100%; height: 40px; padding: 0 11px; color: var(--ink); background: var(--panel-2); border: 1px solid var(--rule-2); border-radius: var(--radius-control); font: 400 13px/1.2 var(--font-body); outline: 2px solid transparent; outline-offset: -3px; transition: background-color 120ms ease-out; } .ds-input::placeholder { color: var(--muted-2); opacity: 1; } .ds-input:hover:not(:disabled) { background: var(--panel-3); } .ds-input:focus-visible { outline-color: var(--accent-text); border-color: var(--accent); } .ds-input:disabled { opacity: 0.55; cursor: not-allowed; }"
+    },
+    {
+      "name": "Pill",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Neutral count or fact pill with tabular figures.",
+      "html": "<span class=\"ds-pill\">Глав: 0</span>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: var(--radius-pill); background: var(--panel-2); border: 1px solid var(--rule-2); color: var(--ink); font: 500 12px/1.4 var(--font-body); font-variant-numeric: tabular-nums; white-space: nowrap; }"
+    },
+    {
+      "name": "Accent Pill",
+      "kind": "chip",
+      "description": "Selected-count pill; the only pill that carries the site accent.",
+      "html": "<span class=\"ds-pill ds-pill-accent\">Выбрано: 0</span>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: var(--radius-pill); background: var(--panel-2); border: 1px solid var(--rule-2); color: var(--ink); font: 500 12px/1.4 var(--font-body); font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-pill-accent { color: var(--accent-text); border-color: color-mix(in oklab, var(--accent) 45%, var(--rule-2)); background: color-mix(in oklab, var(--accent) 14%, transparent); }"
+    },
+    {
+      "name": "Chapter Row",
+      "kind": "custom",
+      "description": "Table row, 44px minimum; selected rows wash in the accent, closed rows go muted with a pill and no opacity.",
+      "html": "<div class=\"ds-row ds-row-selected\"><input class=\"ds-check\" type=\"checkbox\" checked aria-label=\"Глава 12\"><span class=\"ds-num\">12</span><span class=\"ds-name\">Название главы</span><span class=\"ds-badge\"></span></div><div class=\"ds-row ds-row-closed\"><input class=\"ds-check\" type=\"checkbox\" disabled aria-label=\"Глава 13\"><span class=\"ds-num\">13</span><span class=\"ds-name\">Закрытая глава</span><span class=\"ds-badge\">закрыто</span></div>",
+      "css": ".ds-row { display: grid; grid-template-columns: 34px 112px minmax(0, 1fr) 64px; gap: 12px; align-items: center; min-height: 44px; padding: 7px 12px; border-bottom: 1px solid var(--rule); color: var(--ink); transition: background-color 120ms ease-out; } .ds-row:hover { background: var(--panel-2); } .ds-row-selected { background: color-mix(in oklab, var(--accent) 14%, var(--panel)); } .ds-row-closed { cursor: default; } .ds-row-closed:hover { background: transparent; } .ds-row-closed .ds-num, .ds-row-closed .ds-name { color: var(--muted); } .ds-check { width: 16px; height: 16px; margin: 0; accent-color: var(--accent-fill); } .ds-check:disabled { cursor: not-allowed; } .ds-num { font: 500 12px/1.3 var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; } .ds-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; } .ds-badge { justify-self: end; font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; } .ds-row-closed .ds-badge { padding: 2px 8px; border-radius: var(--radius-pill); background: var(--panel-2); border: 1px solid var(--rule-2); color: var(--muted-2); }"
+    },
+    {
+      "name": "Matrix Cell",
+      "kind": "custom",
+      "description": "One cell per chapter in the hero matrix: accent fill when selected, struck through when closed.",
+      "html": "<span class=\"ds-cell ds-cell-on\">12</span><span class=\"ds-cell ds-cell-closed\">13</span><span class=\"ds-cell\">14</span>",
+      "css": ".ds-cell { width: 22px; height: 22px; display: inline-grid; place-items: center; border-radius: 4px; background: var(--panel-2); border: 1px solid var(--rule-2); color: var(--muted-2); font: 500 11px/1 var(--font-mono); font-variant-numeric: tabular-nums; } .ds-cell-on { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink); } .ds-cell-closed { background: transparent; color: var(--muted); text-decoration: line-through; }"
+    },
+    {
+      "name": "Progress Bar",
+      "kind": "custom",
+      "description": "Native progress, 6px, accent value on a panel-3 track; width is never transitioned.",
+      "html": "<progress class=\"ds-progress\" max=\"1\" value=\"0.4\" aria-label=\"Прогресс\"></progress>",
+      "css": ".ds-progress { width: 100%; height: 6px; appearance: none; border: 0; border-radius: var(--radius-pill); overflow: hidden; background: var(--panel-3); } .ds-progress::-webkit-progress-bar { background: var(--panel-3); border-radius: var(--radius-pill); } .ds-progress::-webkit-progress-value { background: var(--accent-fill); border-radius: var(--radius-pill); } .ds-progress::-moz-progress-bar { background: var(--accent-fill); border-radius: var(--radius-pill); }"
+    },
+    {
+      "name": "Status Strip",
+      "kind": "custom",
+      "description": "Tinted status line: accent text and border on success, danger on error.",
+      "html": "<p class=\"ds-status ds-status-ok\">Статус</p><p class=\"ds-status ds-status-error\">Статус ошибки</p>",
+      "css": ".ds-status { margin: 0; padding: 9px 12px; border-radius: var(--radius-control); background: var(--panel-2); border: 1px solid var(--rule); color: var(--muted-2); font: 400 12px/1.45 var(--font-body); } .ds-status-ok { color: var(--accent-text); border-color: color-mix(in oklab, var(--accent) 40%, var(--rule)); } .ds-status-error { color: var(--danger); border-color: color-mix(in oklab, var(--danger) 45%, var(--rule)); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Tracking Entry",
+    "overview": "Lib Downloader is an Operate screen: a dark manga-tracking entry that a reader opens from the site they are already browsing. It uses the neutrals of the official lib.social dark theme and the accent and logo of the site being read (MangaLib orange, SlashLib pink, HentaiLib red), so the tool reads as part of that site rather than as a separate admin panel.\n\nIt is a working ledger, not a dashboard. The hero states which title and which site are active, how many chapters exist, and how many are open, closed and selected. The chapter table is the working centre. One accent-filled action produces the archive, and Stop sits apart behind a fixed gap so the destructive action is never next to the primary one by accident.\n\nRejected on purpose: the neutral grey admin table with a stock blue primary, retro print or stationery costume, fan-page decoration, and flashy or page-load motion.",
+    "keyCharacteristics": [
+      "Official dark neutrals (ground, panel, panel-2, panel-3) separated by hairlines; no shadows.",
+      "One accent per site, applied only through tokens; surfaces, type and layout are identical across the three sites.",
+      "Real data only: chapter rows, counts, Site-Id, API host, status and log.",
+      "Tabular numerals; IBM Plex Sans for the interface, IBM Plex Mono for chapter numbers and the slug.",
+      "State-only motion: 120ms colour and transform steps, none on load."
+    ],
+    "rules": [
+      {
+        "name": "The Site Skin Rule",
+        "body": "Only the five accent tokens and the `#site-logo` image change between MangaLib, SlashLib and HentaiLib. `app.js` sets `document.documentElement.dataset.site` from the detected site and swaps the logo between `logos/mangalib.png`, `logos/slashlib.png` and `logos/hentailib.png`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every number that is counted or compared (chapter numbers, the hero counts, pills, distribution values and progress readouts) uses `font-variant-numeric: tabular-nums`, so columns hold their width while values change.",
+        "section": "typography"
+      },
+      {
+        "name": "The Closed Is Quiet Rule",
+        "body": "A closed chapter is shown by muted name and number plus the `закрыто` pill; it is never dimmed with `opacity`. Only the matrix cell for a closed chapter is struck through. Audit: no `opacity` on `.chapter-row.unavailable` (tested).",
+        "section": "components"
+      },
+      {
+        "name": "The One Accent Action Rule",
+        "body": "Each action bar has one accent-filled primary. The destructive Stop sits after the fixed 28px `.action-gap` and never takes the accent fill. Audit: `.action-gap` is 28px wide, and `--accent-fill` is the background of `.button.primary` only.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** take every colour from the `:root` tokens; raw hex, `rgb()` and `oklch()` belong only in the `:root` and `:root[data-site]` blocks (tested).",
+      "**Do** use `--accent-fill` for the single primary action and `--accent-text` for links, focus rings and status text, so each site keeps its accent.",
+      "**Do** keep chapter rows at 44px minimum on the grid `34px 112px minmax(0, 1fr) 150px 64px` (tested).",
+      "**Do** name the properties in `transition` (colour, border, background, transform) at 120ms.",
+      "**Do** keep Stop after the 28px `.action-gap`.",
+      "**Do** use `var(--radius-pill)` for pills."
+    ],
+    "donts": [
+      "**Don't** use gradients, `backdrop-filter`, `filter: blur()` or `text-transform: uppercase` (tested).",
+      "**Don't** write `transition: all`, transition progress `width`, or add `@keyframes` to the app screen (tested).",
+      "**Don't** dim closed chapter rows with `opacity`; use the muted colour and the pill.",
+      "**Don't** add `border-left` accent stripes.",
+      "**Don't** introduce a second accent hue or a blue primary.",
+      "**Don't** use inline `style=` attributes or `on*` handlers; the CSP is `style-src 'self'` and `script-src 'self'`.",
+      "**Don't** load network fonts, scripts or images.",
+      "**Don't** add section numerals (`01 / 02`), arrows (`→`, `↗`) or middle dots (`·`) to markup or dynamic text (tested)."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "a4fdfd0eb50b46d105a2bc21104494b337b8e4a10f7f72b5bf7377c0ecea5758"
+  }
+}
