@@ -449,6 +449,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "a4fdfd0eb50b46d105a2bc21104494b337b8e4a10f7f72b5bf7377c0ecea5758"
+    "digest": "f4d17aff1ce0d80510a6223366c4edaa835f6f0a99ed0ff5ffe5ccb41e010cb5"
   }
 }
